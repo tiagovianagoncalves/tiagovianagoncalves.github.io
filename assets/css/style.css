@@ -23,6 +23,17 @@
   font-style: normal;
   font-display: swap;
 }
+/* Body text. Timeless Sans has two designs on its STYL axis: Grotesk at 0 (the
+   default) and Sans at 100. Licensed under the Timeless Free Font License, which
+   rules out a public repository, so the file is git-ignored */
+@font-face {
+  font-family: "Timeless Sans";
+  src: url("../fonts/TimelessSansVF.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+/* Inter stays as the fallback and for the arrows beside Suspiria stat values */
 @font-face {
   font-family: "Inter";
   src: url("../fonts/Inter-Variable.woff2") format("woff2");
@@ -57,13 +68,15 @@
      negative offset sits on top of the picture), so it reads the same on any
      image instead of a grey border beside it */
   --image-stroke: 1px solid rgba(0, 0, 0, 0.1);
+  /* Corner radius of images and image frames on Home and the case studies */
+  --image-radius: 12px;
   --highlight: #dbf5ff;
   --white: #ffffff;
   /* Project covers on Home and case study heroes all share this shape */
   --cover-ratio: 16 / 10;
 
   --font-display: "Suspiria", "Inter", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Timeless Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --container: 880px;
   --gutter: 24px;
@@ -88,12 +101,11 @@ body {
   background: var(--white);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.52;
   letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-feature-settings: "cv11", "ss01";
 }
 
 img {
@@ -189,7 +201,7 @@ ul {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1;
   white-space: nowrap;
 }
@@ -333,7 +345,7 @@ ul {
 }
 
 .stat__value .sym--inter {
-  font-family: var(--font-body);
+  font-family: "Inter", system-ui, sans-serif;
   /* Inter's taller metrics would otherwise push the line down */
   line-height: 1;
 }
@@ -363,7 +375,7 @@ main {
   height: 72px;
   margin-top: 244px;
   color: var(--gray-400);
-  font-size: 15px;
+  font-size: 16px;
 }
 
 /* --------------------------------------------------------------------------
@@ -436,7 +448,7 @@ main {
   position: relative;
   display: block;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: var(--image-radius);
   aspect-ratio: var(--cover-ratio);
   transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -548,7 +560,7 @@ main {
 
 .project__title {
   font-weight: 600;
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.52;
   letter-spacing: -0.01em;
 }
@@ -577,7 +589,7 @@ main {
   background: var(--gray-100);
   color: var(--ink);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.52;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -871,7 +883,7 @@ a.item:hover::before {
   background: var(--white);
   box-shadow: 0 2px 8px rgba(3, 7, 18, 0.08);
   color: var(--ink);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.3;
   opacity: 0;
   transform: translateY(4px);
@@ -992,7 +1004,7 @@ a.item:hover::before {
 .prose h3 {
   margin-top: 16px;
   font-weight: 600;
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.52;
   letter-spacing: -0.01em;
 }
@@ -1098,7 +1110,7 @@ a.item:hover::before {
 .card__title {
   font-family: var(--font-body);
   font-weight: 600;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.3;
 }
 
@@ -1222,7 +1234,7 @@ a.item:hover::before {
 .figure > img,
 .figure .ph {
   width: 100%;
-  border-radius: 8px;
+  border-radius: var(--image-radius);
 }
 
 .figure > img {
@@ -1240,7 +1252,7 @@ a.item:hover::before {
 .figure--crop {
   position: relative;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: var(--image-radius);
 }
 
 .figure--crop::after {
@@ -1284,7 +1296,7 @@ a.item:hover::before {
   scrollbar-width: none;
   outline: var(--image-stroke);
   outline-offset: -1px;
-  border-radius: 8px;
+  border-radius: var(--image-radius);
 }
 
 .carousel__track::-webkit-scrollbar {
@@ -1405,7 +1417,7 @@ a.item:hover::before {
   padding: var(--tint-pad);
   outline: var(--image-stroke);
   outline-offset: -1px;
-  border-radius: 8px;
+  border-radius: var(--image-radius);
   background: #e8f7fc;
 }
 
@@ -1427,7 +1439,7 @@ a.item:hover::before {
   padding: var(--tint-pad);
   outline: var(--image-stroke);
   outline-offset: -1px;
-  border-radius: 8px;
+  border-radius: var(--image-radius);
   background: #e8f7fc;
 }
 
@@ -1452,7 +1464,7 @@ a.item:hover::before {
 }
 
 .carousel--bleed .carousel__track {
-  border-radius: 8px;
+  border-radius: var(--image-radius);
 }
 
 .carousel--bleed .carousel__slide {
@@ -1478,7 +1490,7 @@ a.item:hover::before {
   margin-top: 12px;
   margin-left: calc(var(--label-col) + 8px);
   color: var(--gray-400);
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .figure-pair {
@@ -1497,10 +1509,10 @@ a.item:hover::before {
   place-items: center;
   padding: 16px;
   border: 1px dashed var(--gray-200);
-  border-radius: 8px;
+  border-radius: var(--image-radius);
   background: var(--gray-50);
   color: var(--gray-400);
-  font-size: 13px;
+  font-size: 14px;
   text-align: center;
 }
 
@@ -1540,7 +1552,7 @@ a.item:hover::before {
 .next__link .label {
   font-family: var(--font-body);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   letter-spacing: 0;
   text-transform: none;
 }
@@ -1660,7 +1672,7 @@ a.item:hover::before {
   background: var(--white);
   box-shadow: 0 2px 8px rgba(3, 7, 18, 0.08);
   color: var(--ink);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.3;
   text-align: center;
   transform: translateX(-50%);
@@ -1841,7 +1853,7 @@ a.item:hover::before {
   }
 
   body {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .site-header {
@@ -2342,7 +2354,7 @@ a.item:hover::before {
 .locked__label {
   margin-bottom: 8px;
   font-weight: 500;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--ink);
 }
 
@@ -2364,7 +2376,7 @@ a.item:hover::before {
 .locked__error {
   margin-top: 8px;
   color: #b42318;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .locked__submit {

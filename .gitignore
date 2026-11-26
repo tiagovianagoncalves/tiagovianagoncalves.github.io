@@ -1,2 +1,5 @@
 .claude/
 private/
+# Timeless Sans: its license forbids putting the font in a public repository;
+# scripts/fetch-timeless.sh downloads it (the Pages workflow runs it on deploy)
+assets/fonts/TimelessSansVF.woff2
